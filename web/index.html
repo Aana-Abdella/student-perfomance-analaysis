@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Performance Predictor</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Phase 6 · FastAPI deployment</p>
+          <h1>Student Performance Predictor</h1>
+          <p class="lede">
+            Estimate a student's final grade (G3, 0–20) from 30 phase 2 features.
+            The model is a Random Forest trained on 316 development records.
+          </p>
+        </div>
+        <div class="hero-badge" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="model-status">Loading model…</span>
+        </div>
+      </header>
+
+      <main>
+        <div class="layout">
+          <form id="prediction-form" class="card form-card">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Student input</p>
+                <h2>Describe the student</h2>
+              </div>
+              <div class="button-row">
+                <button type="button" id="load-example" class="button button-secondary">Try example</button>
+                <button type="reset" id="reset-form" class="button button-ghost">Reset</button>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>School and demographics</legend>
+              <div class="grid">
+                <label class="field">
+                  <span>School</span>
+                  <select name="school" required>
+                    <option value="GP" selected>GP</option>
+                    <option value="MS">MS</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Sex</span>
+                  <select name="sex" required>
+                    <option value="F" selected>F</option>
+                    <option value="M">M</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Age</span>
+                  <input type="number" name="age" min="15" max="22" step="1" value="17" required>
+                </label>
+                <label class="field">
+                  <span>Address</span>
+                  <select name="address" required>
+                    <option value="R" selected>R</option>
+                    <option value="U">U</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Family size</span>
+                  <select name="famsize" required>
+                    <option value="LE3" selected>LE3</option>
+                    <option value="GT3">GT3</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Parent status</span>
+                  <select name="Pstatus" required>
+                    <option value="T" selected>T</option>
+                    <option value="A">A</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Parents and enrollment reason</legend>
+              <div class="grid">
+                <label class="field">
+                  <span>Mother's education</span>
+                  <input type="number" name="Medu" min="0" max="4" step="1" value="2" required>
+                </label>
+                <label class="field">
+                  <span>Father's education</span>
+                  <input type="number" name="Fedu" min="0" max="4" step="1" value="2" required>
+                </label>
+                <label class="field">
+                  <span>Mother's job</span>
+                  <select name="Mjob" required>
+                    <option value="teacher" selected>teacher</option>
+                    <option value="at_home">at_home</option>
+                    <option value="health">health</option>
+                    <option value="services">services</option>
+                    <option value="other">other</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Father's job</span>
+                  <select name="Fjob" required>
+                    <option value="at_home" selected>at_home</option>
+                    <option value="teacher">teacher</option>
+                    <option value="health">health</option>
+                    <option value="services">services</option>
+                    <option value="other">other</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Enrollment reason</span>
+                  <select name="reason" required>
+                    <option value="course" selected>course</option>
+                    <option value="home">home</option>
+                    <option value="other">other</option>
+                    <option value="reputation">reputation</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Guardian</span>
+                  <select name="guardian" required>
+                    <option value="mother" selected>mother</option>
+                    <option value="father">father</option>
+                    <option value="other">other</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Study and attendance</legend>
+              <div class="grid">
+                <label class="field">
+                  <span>Travel time</span>
+                  <input type="number" name="traveltime" min="1" max="4" step="1" value="2" required>
+                </label>
+                <label class="field">
+                  <span>Study time</span>
+                  <input type="number" name="studytime" min="1" max="4" step="1" value="2" required>
+                </label>
+                <label class="field">
+                  <span>Past failures</span>
+                  <input type="number" name="failures" min="0" max="3" step="1" value="0" required>
+                </label>
+                <label class="field">
+                  <span>Absences</span>
+                  <input type="number" name="absences" min="0" max="75" step="1" value="4" required>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Support and resources</legend>
+              <div class="grid">
+                <label class="field">
+                  <span>School support</span>
+                  <select name="schoolsup" required>
+                    <option value="no" selected>no</option>
+                    <option value="yes">yes</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Family support</span>
+                  <select name="famsup" required>
+                    <option value="no" selected>no</option>
+                    <option value="yes">yes</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Paid classes</span>
+                  <select name="paid" required>
+                    <option value="no" selected>no</option>
+                    <option value="yes">yes</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Activities</span>
+                  <select name="activities" required>
+                    <option value="no" selected>no</option>
+                    <option value="yes">yes</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Nursery</span>
+                  <select name="nursery" required>
+                    <option value="yes" selected>yes</option>
+                    <option value="no">no</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Higher education</span>
+                  <select name="higher" required>
+                    <option value="yes" selected>yes</option>
+                    <option value="no">no</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Internet</span>
+                  <select name="internet" required>
+                    <option value="yes" selected>yes</option>
+                    <option value="no">no</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Romantic relationship</span>
+                  <select name="romantic" required>
+                    <option value="no" selected>no</option>
+                    <option value="yes">yes</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Relationships and daily life</legend>
+              <div class="grid">
+                <label class="field">
+                  <span>Family relationships</span>
+                  <input type="number" name="famrel" min="1" max="5" step="1" value="3" required>
+                </label>
+                <label class="field">
+                  <span>Free time</span>
+                  <input type="number" name="freetime" min="1" max="5" step="1" value="3" required>
+                </label>
+                <label class="field">
+                  <span>Going out</span>
+                  <input type="number" name="goout" min="1" max="5" step="1" value="3" required>
+                </label>
+                <label class="field">
+                  <span>Daily alcohol</span>
+                  <input type="number" name="Dalc" min="1" max="5" step="1" value="1" required>
+                </label>
+                <label class="field">
+                  <span>Weekend alcohol</span>
+                  <input type="number" name="Walc" min="1" max="5" step="1" value="1" required>
+                </label>
+                <label class="field">
+                  <span>Health</span>
+                  <input type="number" name="health" min="1" max="5" step="1" value="3" required>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-footer">
+              <p class="hint">All 30 features are required. Values outside the training range are rejected by the API.</p>
+              <button type="submit" id="predict-button" class="button button-primary">Predict final grade</button>
+            </div>
+          </form>
+
+          <div class="result-column">
+            <div id="result-card" class="card result-card empty" aria-live="polite">
+              <p class="section-kicker">Prediction</p>
+              <h2>Final grade estimate</h2>
+              <div id="prediction-empty" class="prediction-empty">
+                Enter the student details and choose “Predict final grade”.
+              </div>
+              <div id="prediction-content" class="prediction-content" hidden>
+                <div class="score-line">
+                  <span id="prediction-value">--</span>
+                  <span class="score-unit">/ 20</span>
+                </div>
+                <p class="prediction-caption">
+                  Estimated G3 · <span id="prediction-model">Random Forest</span>
+                </p>
+
+                <div class="result-scale" aria-hidden="true">
+                  <div class="scale-track"></div>
+                  <div id="interval-range" class="interval-range"></div>
+                  <div id="scale-marker" class="scale-marker"></div>
+                  <div class="scale-ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+                </div>
+
+                <div class="intervals">
+                  <div class="interval-row">
+                    <span>80% conformal interval</span>
+                    <strong id="interval-80">--</strong>
+                  </div>
+                  <div class="interval-row">
+                    <span>95% conformal interval</span>
+                    <strong id="interval-95">--</strong>
+                  </div>
+                </div>
+
+                <div class="drivers">
+                  <div class="drivers-head">
+                    <h3>Top model drivers</h3>
+                    <span>SHAP</span>
+                  </div>
+                  <div id="top-drivers" class="driver-list"></div>
+                  <p class="fine-print">
+                    Contributions are model-based associations, not causal effects.
+                    Intervals are constant-width conformal intervals from development out-of-fold residuals.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="error-card" class="card error-card" role="alert" hidden></div>
+
+            <details class="card model-info">
+              <summary>Model information and limitations</summary>
+              <div id="model-info-body">Loading…</div>
+            </details>
+
+            <details class="card request-debug">
+              <summary>Request and response</summary>
+              <pre id="debug-output">No prediction yet.</pre>
+            </details>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Phase 6 deployment · Model artifact: <code>models/phase5/final_model.joblib</code></p>
+        <p>Screening aid only. Do not use for high-stakes decisions without human review.</p>
+      </footer>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

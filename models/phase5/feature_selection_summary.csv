@@ -1,0 +1,2 @@
+model,selected_expanded_features,cv_rmse_mean,cv_rmse_std
+Random Forest + RFECV,50,3.933639148811866,0.37439228266046526

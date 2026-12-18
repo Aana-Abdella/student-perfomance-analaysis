@@ -1,0 +1,298 @@
+{
+  "random_state": 42,
+  "data": {
+    "train_rows": 316,
+    "test_rows": 79,
+    "feature_count": 30,
+    "target": "G3",
+    "task": "regression"
+  },
+  "best_model": "Random Forest",
+  "best_params": {
+    "model__max_depth": null,
+    "model__max_features": 0.5,
+    "model__min_samples_leaf": 2
+  },
+  "cross_validation": {
+    "folds": 5,
+    "shuffle": true,
+    "tuning_scoring": "neg_root_mean_squared_error",
+    "reported_scoring": [
+      "neg_mean_absolute_error",
+      "neg_root_mean_squared_error",
+      "r2"
+    ]
+  },
+  "best_model_cv": {
+    "mae_mean": 2.979894225349441,
+    "mae_std": 0.3498646601742315,
+    "rmse_mean": 3.9147490970863514,
+    "rmse_std": 0.36945760640037206,
+    "r2_mean": 0.22438855695199839,
+    "r2_std": 0.10180994373540118
+  },
+  "best_model_test": {
+    "mae": 3.0442692941376484,
+    "rmse": 3.7939120260770793,
+    "r2": 0.2980377819450952,
+    "mean_error": 0.14664469567001265,
+    "within_5_pct": 79.74683544303798,
+    "within_10_pct": 98.73417721518987
+  },
+  "dummy_baseline_test": {
+    "mae": 3.64585002403461,
+    "rmse": 4.550180652162387,
+    "r2": -0.009709643515769084
+  },
+  "improvement_over_baseline": {
+    "mae_reduction_pct": 16.500424480742463,
+    "rmse_reduction_pct": 16.620628583744377,
+    "r2_gain": 0.3077474254608643
+  },
+  "feature_importance": {
+    "method": "permutation importance on held-out test set (R2 decrease)",
+    "top_features": [
+      {
+        "feature": "failures",
+        "permutation_importance_mean": 0.2096842371,
+        "permutation_importance_std": 0.0612551634
+      },
+      {
+        "feature": "absences",
+        "permutation_importance_mean": 0.1529746092,
+        "permutation_importance_std": 0.0603208625
+      },
+      {
+        "feature": "sex",
+        "permutation_importance_mean": 0.0483372615,
+        "permutation_importance_std": 0.0180510968
+      },
+      {
+        "feature": "goout",
+        "permutation_importance_mean": 0.0434558867,
+        "permutation_importance_std": 0.018472681
+      },
+      {
+        "feature": "Medu",
+        "permutation_importance_mean": 0.0331188096,
+        "permutation_importance_std": 0.0118342261
+      },
+      {
+        "feature": "schoolsup",
+        "permutation_importance_mean": 0.0293780503,
+        "permutation_importance_std": 0.0146654581
+      },
+      {
+        "feature": "guardian",
+        "permutation_importance_mean": 0.0231713681,
+        "permutation_importance_std": 0.0107778396
+      },
+      {
+        "feature": "age",
+        "permutation_importance_mean": 0.0216430493,
+        "permutation_importance_std": 0.0143558988
+      },
+      {
+        "feature": "reason",
+        "permutation_importance_mean": 0.0119754947,
+        "permutation_importance_std": 0.0077310738
+      },
+      {
+        "feature": "studytime",
+        "permutation_importance_mean": 0.0078818754,
+        "permutation_importance_std": 0.0085550515
+      },
+      {
+        "feature": "activities",
+        "permutation_importance_mean": 0.0072529179,
+        "permutation_importance_std": 0.0066534586
+      },
+      {
+        "feature": "famsup",
+        "permutation_importance_mean": 0.0060546506,
+        "permutation_importance_std": 0.0098876173
+      },
+      {
+        "feature": "freetime",
+        "permutation_importance_mean": 0.0051088228,
+        "permutation_importance_std": 0.0068609787
+      },
+      {
+        "feature": "Mjob",
+        "permutation_importance_mean": 0.0047835692,
+        "permutation_importance_std": 0.0110300889
+      },
+      {
+        "feature": "famrel",
+        "permutation_importance_mean": 0.0034808347,
+        "permutation_importance_std": 0.0069525925
+      }
+    ],
+    "native_method": "impurity-based feature importance (training data)",
+    "native_top_features": [
+      {
+        "feature": "numeric__absences",
+        "importance": 0.1705042474,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__failures",
+        "importance": 0.1374554829,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__health",
+        "importance": 0.0443667088,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__goout",
+        "importance": 0.0423666405,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__age",
+        "importance": 0.0371081798,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__Medu",
+        "importance": 0.0325566211,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__studytime",
+        "importance": 0.0314317049,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__Fedu",
+        "importance": 0.027558715,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__Walc",
+        "importance": 0.0273096981,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__freetime",
+        "importance": 0.0271130997,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__famrel",
+        "importance": 0.0257881798,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "numeric__traveltime",
+        "importance": 0.0192160223,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "categorical__guardian_other",
+        "importance": 0.0164687033,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "categorical__Mjob_services",
+        "importance": 0.0145711242,
+        "method": "impurity-based feature importance (training data)"
+      },
+      {
+        "feature": "categorical__Mjob_at_home",
+        "importance": 0.0144444754,
+        "method": "impurity-based feature importance (training data)"
+      }
+    ]
+  },
+  "test_predictions": {
+    "rows": 79,
+    "mae": 3.0442692941376484,
+    "rmse": 3.7939120260770793,
+    "within_5_pct": 79.74683544303798
+  },
+  "model_comparison": [
+    {
+      "model": "Random Forest",
+      "tuned": true,
+      "cv_mae_mean": 2.9798942253,
+      "cv_mae_std": 0.3498646602,
+      "cv_rmse_mean": 3.9147490971,
+      "cv_rmse_std": 0.3694576064,
+      "cv_r2_mean": 0.224388557,
+      "cv_r2_std": 0.1018099437,
+      "test_mae": 3.0442692941,
+      "test_rmse": 3.7939120261,
+      "test_r2": 0.2980377819,
+      "test_mean_error": 0.1466446957,
+      "test_within_5_pct": 79.746835443,
+      "test_within_10_pct": 98.7341772152
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "tuned": true,
+      "cv_mae_mean": 3.0987391947,
+      "cv_mae_std": 0.3273686834,
+      "cv_rmse_mean": 3.9944055246,
+      "cv_rmse_std": 0.3844881779,
+      "cv_r2_mean": 0.1938070126,
+      "cv_r2_std": 0.0980542534,
+      "test_mae": 3.1609814126,
+      "test_rmse": 3.8832347592,
+      "test_r2": 0.264595102,
+      "test_mean_error": 0.0464191358,
+      "test_within_5_pct": 79.746835443,
+      "test_within_10_pct": 98.7341772152
+    },
+    {
+      "model": "Ridge",
+      "tuned": true,
+      "cv_mae_mean": 3.2704018426,
+      "cv_mae_std": 0.430189878,
+      "cv_rmse_mean": 4.2775996432,
+      "cv_rmse_std": 0.4358764861,
+      "cv_r2_mean": 0.0785896085,
+      "cv_r2_std": 0.0935047661,
+      "test_mae": 3.3609110437,
+      "test_rmse": 4.158072613,
+      "test_r2": 0.1568140454,
+      "test_mean_error": -0.3317661201,
+      "test_within_5_pct": 78.4810126582,
+      "test_within_10_pct": 97.4683544304
+    },
+    {
+      "model": "Dummy (mean)",
+      "tuned": false,
+      "cv_mae_mean": 3.4028651225,
+      "cv_mae_std": 0.6293192137,
+      "cv_rmse_mean": 4.563457899,
+      "cv_rmse_std": 0.6338087903,
+      "cv_r2_mean": -0.0350232013,
+      "cv_r2_std": 0.047128807,
+      "test_mae": 3.645850024,
+      "test_rmse": 4.5501806522,
+      "test_r2": -0.0097096435,
+      "test_mean_error": -0.4462025316,
+      "test_within_5_pct": 75.9493670886,
+      "test_within_10_pct": 93.6708860759
+    },
+    {
+      "model": "Linear Regression",
+      "tuned": false,
+      "cv_mae_mean": 3.5226767188,
+      "cv_mae_std": 0.3818628256,
+      "cv_rmse_mean": 4.6070353582,
+      "cv_rmse_std": 0.3270517286,
+      "cv_r2_mean": -0.0923879411,
+      "cv_r2_std": 0.2233214733,
+      "test_mae": 3.3952609258,
+      "test_rmse": 4.1956808027,
+      "test_r2": 0.1414924741,
+      "test_mean_error": -0.2383476043,
+      "test_within_5_pct": 83.5443037975,
+      "test_within_10_pct": 97.4683544304
+    }
+  ]
+}
